@@ -7,7 +7,7 @@ import {
 import {
   ApplicationException,
   ApplicationExceptionCode,
-} from 'src/shared/domain/exceptions/application.exception';
+} from '../../../shared/domain/exceptions/application.exception';
 import { Response } from 'express';
 
 const CODE_TO_HTTP: Record<ApplicationExceptionCode, HttpStatus> = {

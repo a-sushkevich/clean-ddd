@@ -1,4 +1,10 @@
-import { IsEmail, IsNotEmpty, IsPhoneNumber, IsString, MaxLength } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsPhoneNumber,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 export class RegisterCustomerDto {
   @IsEmail()
@@ -7,7 +13,7 @@ export class RegisterCustomerDto {
   email: string;
 
   @IsString()
-  @IsNotEmpty();
+  @IsNotEmpty()
   @MaxLength(100)
   firstName: string;
 
@@ -17,5 +23,5 @@ export class RegisterCustomerDto {
   lastName: string;
 
   @IsPhoneNumber()
-  phone: string
+  phone: string;
 }

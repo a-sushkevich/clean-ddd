@@ -1,14 +1,14 @@
 import { Inject } from '@nestjs/common';
-import { Collection, Db } from 'mongodb';
+import { Collection, Db, Filter } from 'mongodb';
 import {
   ProductFilters,
   ProductRepository,
-} from 'src/product/application/ports/product.repository.port';
-import { Product } from 'src/product/domain/entities/product.entity';
-import { ProductId } from 'src/product/domain/value-objects/product-id.vo';
-import { Sku } from 'src/product/domain/value-objects/sku.vo';
-import { Money } from 'src/shared/domain/value-objects/money.vo';
-import { MONGO_DB } from 'src/shared/infrastructure/database/mongodb/mongo.provider';
+} from '../../../product/application/ports/product.repository.port';
+import { Product } from '../../../product/domain/entities/product.entity';
+import { ProductId } from '../../../product/domain/value-objects/product-id.vo';
+import { Sku } from '../../../product/domain/value-objects/sku.vo';
+import { Money } from '../../../shared/domain/value-objects/money.vo';
+import { MONGO_DB } from '../../../shared/infrastructure/database/mongodb/mongo.provider';
 
 interface ProductDocument {
   _id: string;
@@ -66,14 +66,15 @@ export class MongoProductRepository implements ProductRepository {
   }
 
   async findAll(filters: ProductFilters): Promise<Product[]> {
-    const query: Record<string, unknown> = {};
+    const query: Filter<ProductDocument> = {};
 
     if (filters?.isActive !== undefined) {
       query.isActive = filters.isActive;
     }
 
-    if (filters?.maxPrice !== undefined || filters.maxPrice !== undefined) {
+    if (filters?.minPrice !== undefined || filters.maxPrice !== undefined) {
       query.priceAmount = {};
+
       if (filters?.minPrice !== undefined) {
         query.priceAmount.$gte = Math.round(filters.minPrice * 100);
       }

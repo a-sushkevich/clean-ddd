@@ -3,12 +3,12 @@ import { CreateProductCommand } from './create-product.command';
 import { Inject } from '@nestjs/common';
 import { PRODUCT_REPOSITORY } from '../../ports/product.repository.port';
 import type { ProductRepository } from '../../ports/product.repository.port';
-import { Product } from 'src/product/domain/entities/product.entity';
-import { Sku } from 'src/product/domain/value-objects/sku.vo';
+import { Product } from '../../../../product/domain/entities/product.entity';
+import { Sku } from '../../../../product/domain/value-objects/sku.vo';
 import {
   ApplicationException,
   ApplicationExceptionCode,
-} from 'src/shared/domain/exceptions/application.exception';
+} from '../../../../shared/domain/exceptions/application.exception';
 
 @CommandHandler(CreateProductCommand)
 export class CreateProductHandler implements ICommandHandler<

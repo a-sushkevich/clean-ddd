@@ -4,11 +4,11 @@ import {
   PRODUCT_REPOSITORY,
   type ProductRepository,
 } from '../../ports/product.repository.port';
-import { ProductId } from 'src/product/domain/value-objects/product-id.vo';
+import { ProductId } from '../../../../product/domain/value-objects/product-id.vo';
 import {
   ApplicationException,
   ApplicationExceptionCode,
-} from 'src/shared/domain/exceptions/application.exception';
+} from '../../../../shared/domain/exceptions/application.exception';
 import { DeleteProductCommand } from './delete-product.command';
 
 @CommandHandler(DeleteProductCommand)
