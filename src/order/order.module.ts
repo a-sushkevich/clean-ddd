@@ -14,6 +14,7 @@ import { QueryHandlers } from './application/queries/handlers';
 
 @Module({
   imports: [CustomerModule, ProductModule],
+  exports: [ORDER_REPOSITORY],
   controllers: [OrderController],
   providers: [
     ...CommandHandlers,
