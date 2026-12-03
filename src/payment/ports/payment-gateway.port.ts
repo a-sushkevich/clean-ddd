@@ -1,4 +1,5 @@
 import { Money } from '../../shared/domain/value-objects/money.vo';
+import Stripe from 'stripe';
 
 export const PAYMENT_GATEWAY = Symbol('PAYMENT_GATEWAY');
 export interface CreateCheckoutSessionResult {
@@ -24,5 +25,5 @@ export interface PaymentGatewayPort {
     urls?: CheckoutUrls,
   ): Promise<CreateCheckoutSessionResult>;
 
-  constructWebhookEvent(payload: Buffer, signature: string): any;
+  constructWebhookEvent(payload: Buffer, signature: string): Stripe.Event;
 }
